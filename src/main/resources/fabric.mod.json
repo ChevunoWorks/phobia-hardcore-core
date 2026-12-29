@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "hardcorechilehud",
+  "version": "${version}",
+  "name": "Phobia Hardcore Core",
+  "description": "Cinematic horror & 3-lives hardcore engine for Fabric 1.21.1: bespoke Blood-Moon Title Screen & HUD, 17 original copyright-free audio tracks, downed crawling, Stalker Creepers (0.90s), atmospheric phobias, Day-1 Threat Shield, and safe interdimensional landings.",
+  "authors": [
+    "Chevuno Works"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/phobia-hardcore-core",
+    "sources": "https://github.com/ChevunoWorks/phobia-hardcore-core",
+    "issues": "https://github.com/ChevunoWorks/phobia-hardcore-core/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/hardcorechilehud/textures/gui/phobia_icon_64.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cl.hardcorechile.hud.HardcoreChileCommon"
+    ],
+    "client": [
+      "cl.hardcorechile.hud.HardcoreChileHudClient"
+    ]
+  },
+  "mixins": [
+    "hardcorechilehud.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "hardcorerevival": "*",
+    "trinkets": "*",
+    "sanity_renewed": "*"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "life_lost": {
+    "subtitle": "Vida perdida",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:life_lost",
+        "stream": false
+      }
+    ]
+  },
+  "final_death": {
+    "subtitle": "Fin del intento",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:final_death",
+        "stream": false
+      }
+    ]
+  },
+  "angel_revive": {
+    "subtitle": "Resurreccion angelical",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:angel_revive",
+        "stream": false
+      }
+    ]
+  },
+  "spider_skitter": {
+    "subtitle": "Patas de araña cerca",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:spider_skitter",
+        "stream": false
+      },
+      {
+        "name": "hardcorechilehud:spider_skitter2",
+        "stream": false
+      }
+    ]
+  },
+  "dim_nether": {
+    "subtitle": "Entrada al Nether",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:dim_nether",
+        "stream": false
+      }
+    ]
+  },
+  "dim_end": {
+    "subtitle": "Entrada al End",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:dim_end",
+        "stream": false
+      }
+    ]
+  },
+  "dim_aether": {
+    "subtitle": "Entrada al Aether",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:dim_aether",
+        "stream": false
+      }
+    ]
+  },
+  "dim_otherside": {
+    "subtitle": "Entrada a The Otherside",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:dim_otherside",
+        "stream": false
+      }
+    ]
+  },
+  "horde_horn": {
+    "subtitle": "Cuerno de horda",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:horde_horn",
+        "stream": false
+      }
+    ]
+  },
+  "boss_presence": {
+    "subtitle": "Presencia colosal",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:boss_presence",
+        "stream": false
+      }
+    ]
+  },
+  "boss_victory": {
+    "subtitle": "Jefe derrotado",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:boss_victory",
+        "stream": false
+      }
+    ]
+  },
+  "dawn_chime": {
+    "subtitle": "Amanecer sobrevivido",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:dawn_chime",
+        "stream": false
+      }
+    ]
+  },
+  "episode_intro": {
+    "subtitle": "Inicio de intento",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:episode_intro",
+        "stream": false
+      }
+    ]
+  },
+  "totem_save": {
+    "subtitle": "Salvado por Totem",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:totem_save",
+        "stream": false
+      }
+    ]
+  },
+  "tremor_rumble": {
+    "subtitle": "Temblor subterraneo",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:tremor_rumble",
+        "stream": false
+      }
+    ]
+  },
+  "cliff_wind": {
+    "subtitle": "Viento de precipicio",
+    "sounds": [
+      {
+        "name": "hardcorechilehud:cliff_wind",
+        "stream": false
+      }
+    ]
+  },
+  "menu_theme": {
+    "sounds": [
+      {
+        "name": "hardcorechilehud:menu_theme",
+        "stream": true
+      }
+    ]
+  }
+}

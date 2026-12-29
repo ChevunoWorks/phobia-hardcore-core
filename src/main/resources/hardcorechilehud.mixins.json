@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cl.hardcorechile.hud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HardcoreRevivalMixinHooksMixin",
+    "HardcoreRevivalKnockoutHandlerMixin",
+    "PlayerDownedCrawlMixin",
+    "CreeperFastFuseMixin",
+    "SwellGoalStalkerMixin",
+    "SanityInnerEntityFreeMixin",
+    "SanityProcessorTargetMixin",
+    "SanityTargetGoalMixin"
+  ],
+  "client": [
+    "GuiSidebarMixin",
+    "GameRendererZoomMixin",
+    "MouseHandlerZoomMixin",
+    "EntityZoomSensitivityMixin",
+    "HardcoreRevivalClientScreenMixin",
+    "TitleScreenRedirectMixin",
+    "ScreenPanoramaBrandMixin",
+    "AbstractSelectionListBrandMixin",
+    "LoadingOverlayBrandMixin",
+    "PauseScreenBrandMixin",
+    "SanityHudDisableMixin",
+    "SanityPostChainDisableMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
