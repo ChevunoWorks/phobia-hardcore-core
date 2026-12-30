@@ -1,6 +1,5 @@
 package cl.hardcorechile.hud.mixin;
 
-import cl.hardcorechile.hud.ArachnophobiaOverlay;
 import cl.hardcorechile.hud.CinematicAnimationsOverlay;
 import cl.hardcorechile.hud.PhobiaAtmosphereController;
 import net.minecraft.client.gui.GuiGraphics;
@@ -15,15 +14,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Adds a sleek Phobia Hardcore studio header + 3 one-click live effect toggles
- * (Animaciones / Fobias / Aracnofobia) right inside the ESC Pause Menu!
+ * Adds a sleek Phobia Hardcore studio header + 2 centered live effect toggles
+ * (Animaciones / Fobias) right inside the ESC Pause Menu!
  */
 @Mixin(PauseScreen.class)
 public abstract class PauseScreenBrandMixin extends Screen {
 
     @Unique private Button btnAnim;
     @Unique private Button btnFobias;
-    @Unique private Button btnSpider;
 
     protected PauseScreenBrandMixin(Component title) {
         super(title);
@@ -31,9 +29,9 @@ public abstract class PauseScreenBrandMixin extends Screen {
 
     @Inject(method = "createPauseMenu", at = @At("TAIL"))
     private void phobia$addQuickToggles(CallbackInfo ci) {
-        int bw = 112;
-        int gap = 6;
-        int totalW = bw * 3 + gap * 2;
+        int bw = 128;
+        int gap = 8;
+        int totalW = bw * 2 + gap;
         int x0 = (this.width - totalW) / 2;
         int y = this.height - 30;
 
@@ -47,14 +45,8 @@ public abstract class PauseScreenBrandMixin extends Screen {
             b.setMessage(phobia$label("Fobias", PhobiaAtmosphereController.isEnabled()));
         }).bounds(x0 + bw + gap, y, bw, 20).build();
 
-        this.btnSpider = Button.builder(phobia$label("Aracnofobia", ArachnophobiaOverlay.isEnabled()), b -> {
-            ArachnophobiaOverlay.toggle();
-            b.setMessage(phobia$label("Aracnofobia", ArachnophobiaOverlay.isEnabled()));
-        }).bounds(x0 + (bw + gap) * 2, y, bw, 20).build();
-
         this.addRenderableWidget(this.btnAnim);
         this.addRenderableWidget(this.btnFobias);
-        this.addRenderableWidget(this.btnSpider);
     }
 
     @Inject(method = "render", at = @At("TAIL"))

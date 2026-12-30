@@ -1,6 +1,7 @@
 package cl.hardcorechile.hud;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import dev.emi.trinkets.api.TrinketComponent;
 import dev.emi.trinkets.api.TrinketInventory;
 import dev.emi.trinkets.api.TrinketsApi;
@@ -153,6 +154,8 @@ public class HardcoreChileCommon implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        CosmicHorrorCameraGuard.initCommon();
+        ContinentalSpawnFinder.init();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> registerCommands(dispatcher));
 
         // 1. Safe interdimensional arrival guard (Weeping Angels / Portals)
@@ -267,7 +270,7 @@ public class HardcoreChileCommon implements ModInitializer {
             }
         });
 
-        LOGGER.info("Phobia Hardcore Core v4.1.0 initialized (Sanity-Free Rare Cave Mobs + /hc_advance_dawn + Day-1 Shield + Respawn Pose Sync + 17 Custom Audios)");
+        LOGGER.info("Phobia Hardcore Core v4.2.0 initialized (Continental Spawn Finder + Isolated Cosmic Horror + Sanity-Free Mobs + Day-1 Shield + 17 Custom Audios)");
     }
 
     private static void balanceSanityMobAttributes(Mob mob, ResourceLocation eid) {
@@ -480,6 +483,12 @@ public class HardcoreChileCommon implements ModInitializer {
                             return cleared;
                         })));
 
+        dispatcher.register(Commands.literal("hc_relocate_continent")
+                .requires(src -> src.hasPermission(2))
+                .executes(ctx -> runRelocateContinent(ctx.getSource(), true))
+                .then(Commands.argument("movePlayers", BoolArgumentType.bool())
+                        .executes(ctx -> runRelocateContinent(ctx.getSource(), BoolArgumentType.getBool(ctx, "movePlayers")))));
+
         dispatcher.register(Commands.literal("hc_advance_dawn")
                 .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
@@ -508,6 +517,21 @@ public class HardcoreChileCommon implements ModInitializer {
                         return 1;
                     }));
         }
+    }
+
+    private static int runRelocateContinent(CommandSourceStack src, boolean movePlayers) {
+        ServerLevel level = src.getLevel();
+        BlockPos found = ContinentalSpawnFinder.relocateWorldToContinent(level, movePlayers);
+        if (found == null) {
+            src.sendFailure(Component.literal("[CONTINENT_SPAWN] No se encontró continente seguro en 6400 bloques."));
+            return 0;
+        }
+        String biomeId = level.getBiome(found).unwrapKey().map(k -> k.location().toString()).orElse("unknown");
+        src.sendSuccess(() -> Component.literal("[CONTINENT_SPAWN] ")
+                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                .append(Component.literal("Continente grande verificado en (" + found.getX() + ", " + found.getY() + ", " + found.getZ() + ") [" + biomeId + "]!")
+                        .withStyle(ChatFormatting.GREEN)), true);
+        return 1;
     }
 
     public static int clearAllTrinketsAndBackpack(ServerPlayer player) {

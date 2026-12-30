@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "cl.hardcorechile.hud.mixin",
+  "plugin": "cl.hardcorechile.hud.mixin.PhobiaMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "HardcoreRevivalMixinHooksMixin",
@@ -11,7 +12,8 @@
     "SwellGoalStalkerMixin",
     "SanityInnerEntityFreeMixin",
     "SanityProcessorTargetMixin",
-    "SanityTargetGoalMixin"
+    "SanityTargetGoalMixin",
+    "CosmicHorrorHauntingMixin"
   ],
   "client": [
     "GuiSidebarMixin",
@@ -25,7 +27,8 @@
     "LoadingOverlayBrandMixin",
     "PauseScreenBrandMixin",
     "SanityHudDisableMixin",
-    "SanityPostChainDisableMixin"
+    "SanityPostChainDisableMixin",
+    "CosmicHorrorWarningSuppressMixin"
   ],
   "injectors": {
     "defaultRequire": 1

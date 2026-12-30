@@ -8,8 +8,10 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.TitleScreen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,10 +25,21 @@ public class HardcoreChileHudClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HardcoreZoomController.registerKeybind();
-        ArachnophobiaOverlay.init();
         PhobiaAtmosphereController.init();
         CinematicAnimationsOverlay.init();
         ClientLifecycleEvents.CLIENT_STARTED.register(WindowBrandHelper::applyWindowIcon);
+
+        // V15.1: Isolated per-player Cosmic Horror camera scare receiver (never triggers on menu or for other players!)
+        ClientPlayNetworking.registerGlobalReceiver(
+                CosmicHorrorCameraGuard.PhobiaCameraTriggerPayload.TYPE,
+                (payload, context) -> context.client().execute(() -> {
+                    Minecraft mc = context.client();
+                    if (mc.player != null && mc.level != null
+                            && !(mc.screen instanceof TitleScreen)
+                            && !(mc.screen instanceof PhobiaTitleScreen)) {
+                        CosmicHorrorCameraGuard.invokeClientDirectedCamera();
+                    }
+                }));
 
         // Connect side-safe bridge so PlayerDownedCrawlMixin freezes local player cleanly while rescued
         DownedCrawlBridge.setClientRescuedCheck(player -> {
@@ -62,7 +75,6 @@ public class HardcoreChileHudClient implements ClientModInitializer {
             PhobiaAtmosphereController.renderOverlay(guiGraphics);
             CinematicAnimationsOverlay.render(guiGraphics);
             HardcoreHudRenderer.render(guiGraphics);
-            ArachnophobiaOverlay.renderHud(guiGraphics);
         });
 
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
@@ -73,6 +85,6 @@ public class HardcoreChileHudClient implements ClientModInitializer {
             }
         });
 
-        LOGGER.info("Phobia Hardcore HUD v4.1.0 Client initialized (Sanity-Free HUD + Xaero V15 + Day-1 Shield + Title Redirect + Unified Downed HUD)");
+        LOGGER.info("Phobia Hardcore HUD v4.2.0 Client initialized (No Screen Spiders + Isolated Cosmic Guard + Xaero V15.1 + Full Animations)");
     }
 }
