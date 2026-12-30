@@ -323,8 +323,8 @@ public class PhobiaTitleScreen extends Screen {
         // 8. Sleek Footer Bar (Version left, Mojang EULA notice right)
         int footY = this.height - 14;
         g.fill(14, footY - 5, this.width - 14, footY - 4, 0x33E3B353);
-        g.drawString(this.font, "PHOBIA HARDCORE  v15.1", 16, footY, GOLD, true);
-        int tagX = 16 + this.font.width("PHOBIA HARDCORE  v15.1") + 8;
+        g.drawString(this.font, "PHOBIA HARDCORE  v15.2", 16, footY, GOLD, true);
+        int tagX = 16 + this.font.width("PHOBIA HARDCORE  v15.2") + 8;
         g.drawString(this.font, "•  Fabric 1.21.1  •  " + modCount + " mods", tagX, footY, SLATE_DIM, false);
 
         String copy = "Copyright Mojang AB. Do not distribute!";

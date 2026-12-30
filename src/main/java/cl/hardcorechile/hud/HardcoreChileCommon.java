@@ -156,6 +156,7 @@ public class HardcoreChileCommon implements ModInitializer {
     public void onInitialize() {
         CosmicHorrorCameraGuard.initCommon();
         ContinentalSpawnFinder.init();
+        ServerTpGuard.init();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> registerCommands(dispatcher));
 
         // 1. Safe interdimensional arrival guard (Weeping Angels / Portals)
@@ -270,7 +271,7 @@ public class HardcoreChileCommon implements ModInitializer {
             }
         });
 
-        LOGGER.info("Phobia Hardcore Core v4.2.0 initialized (Continental Spawn Finder + Isolated Cosmic Horror + Sanity-Free Mobs + Day-1 Shield + 17 Custom Audios)");
+        LOGGER.info("Phobia Hardcore Core v4.3.0 initialized (Hardcore TP Guard + 5x Isolated Cosmic GeoSign + Continental Spawn Finder + 17 Custom Audios)");
     }
 
     private static void balanceSanityMobAttributes(Mob mob, ResourceLocation eid) {
@@ -482,6 +483,19 @@ public class HardcoreChileCommon implements ModInitializer {
                                     "[HC] Limpiados " + cleared + " accesorios/mochilas de Trinkets en " + targets.size() + " jugador(es)."), false);
                             return cleared;
                         })));
+
+        dispatcher.register(Commands.literal("hc_test_geosign")
+                .requires(src -> src.hasPermission(2))
+                .executes(ctx -> {
+                    ServerPlayer sp = ctx.getSource().getPlayerOrException();
+                    boolean sent = CosmicHorrorCameraGuard.requestClientGeoSign(sp);
+                    if (!sent) {
+                        ctx.getSource().sendFailure(Component.literal("[COSMIC_GUARD] Cliente no soporta PhobiaGeoSignRequestPayload."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal("[COSMIC_GUARD] Solicitud de cartel regional enviada al cliente de " + sp.getScoreboardName() + "."), false);
+                    return 1;
+                }));
 
         dispatcher.register(Commands.literal("hc_relocate_continent")
                 .requires(src -> src.hasPermission(2))

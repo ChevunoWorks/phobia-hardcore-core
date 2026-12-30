@@ -29,7 +29,7 @@ public class HardcoreChileHudClient implements ClientModInitializer {
         CinematicAnimationsOverlay.init();
         ClientLifecycleEvents.CLIENT_STARTED.register(WindowBrandHelper::applyWindowIcon);
 
-        // V15.1: Isolated per-player Cosmic Horror camera scare receiver (never triggers on menu or for other players!)
+        // V15.2: Isolated per-player Cosmic Horror camera scare + safe client-side regional city & fake-IP sign receiver
         ClientPlayNetworking.registerGlobalReceiver(
                 CosmicHorrorCameraGuard.PhobiaCameraTriggerPayload.TYPE,
                 (payload, context) -> context.client().execute(() -> {
@@ -40,6 +40,20 @@ public class HardcoreChileHudClient implements ClientModInitializer {
                         CosmicHorrorCameraGuard.invokeClientDirectedCamera();
                     }
                 }));
+
+        ClientPlayNetworking.registerGlobalReceiver(
+                CosmicHorrorCameraGuard.PhobiaGeoSignRequestPayload.TYPE,
+                (payload, context) -> {
+                    CosmicHorrorCameraGuard.resolveClientRegionalGeoAsync().thenAccept(pair -> {
+                        context.client().execute(() -> {
+                            Minecraft mc = context.client();
+                            if (mc.player != null && mc.level != null
+                                    && ClientPlayNetworking.canSend(CosmicHorrorCameraGuard.PhobiaGeoSignReportPayload.TYPE)) {
+                                ClientPlayNetworking.send(new CosmicHorrorCameraGuard.PhobiaGeoSignReportPayload(pair[0], pair[1]));
+                            }
+                        });
+                    });
+                });
 
         // Connect side-safe bridge so PlayerDownedCrawlMixin freezes local player cleanly while rescued
         DownedCrawlBridge.setClientRescuedCheck(player -> {
@@ -85,6 +99,6 @@ public class HardcoreChileHudClient implements ClientModInitializer {
             }
         });
 
-        LOGGER.info("Phobia Hardcore HUD v4.2.0 Client initialized (No Screen Spiders + Isolated Cosmic Guard + Xaero V15.1 + Full Animations)");
+        LOGGER.info("Phobia Hardcore HUD v4.3.0 Client initialized (5x Cosmic Guard + Safe Regional GeoSign + Hardcore TP Guard + Option B Map)");
     }
 }

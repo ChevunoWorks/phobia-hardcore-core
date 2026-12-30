@@ -13,7 +13,8 @@
     "SanityInnerEntityFreeMixin",
     "SanityProcessorTargetMixin",
     "SanityTargetGoalMixin",
-    "CosmicHorrorHauntingMixin"
+    "CosmicHorrorHauntingMixin",
+    "CommandsTpGuardMixin"
   ],
   "client": [
     "GuiSidebarMixin",

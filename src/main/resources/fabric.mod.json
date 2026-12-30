@@ -12,7 +12,7 @@
     "sources": "https://github.com/ChevunoWorks/phobia-hardcore-core",
     "issues": "https://github.com/ChevunoWorks/phobia-hardcore-core/issues"
   },
-  "license": "MIT",
+  "license": "All Rights Reserved",
   "icon": "assets/hardcorechilehud/textures/gui/phobia_icon_64.png",
   "environment": "*",
   "entrypoints": {
